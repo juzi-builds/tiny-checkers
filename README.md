@@ -6,8 +6,11 @@
 
 A checkers engine in at most 4,096 bytes of Python: a 32-square bitboard
 negamax search with principal-variation search, a transposition table,
-capture quiescence and a tuned evaluation, playing the make.fun house
-ladder through the env at MAKEFUN_ENV_URL.
+capture quiescence, killers, futility and late-move pruning, aspiration
+windows and a full-feature NNUE evaluation (128 features per perspective,
+H=6, 4-bit weights, mobility terms) trained on self-play data, playing the
+make.fun house ladder through the env at MAKEFUN_ENV_URL. Search uses fixed
+node budgets only (no wall clock), so live and replay passes agree.
 
 ## Run it
 
